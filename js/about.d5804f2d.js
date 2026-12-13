@@ -1561,7 +1561,7 @@
         renderDesignerContact = function (t, n) {
           return n("div", [
             n("h1", [t.$text("Liên hệ")]),
-            n("div", { staticStyle: { "margin-bottom": "40px" } }, [
+            window.portfolioVariant ? t._e() : n("div", { staticStyle: { "margin-bottom": "40px" } }, [
               t.$text("Bạn có thể liên hệ với tôi để trao đổi về cơ hội Game Designer Intern, Level Design, hợp tác phát triển game hoặc playtesting."),
             ]),
             n("ul", [
