@@ -5,10 +5,10 @@ const { spawn } = require('node:child_process');
 const { once } = require('node:events');
 const sizeOf = require('image-size');
 const root = path.resolve(__dirname, '..');
-const references = new Set(['index.html', 'favicon.ico']);
-for (const file of ['index.html', ...fs.readdirSync(path.join(root, 'js')).map(name => 'js/' + name)]) {
+const references = new Set(['index.html', 'favicon.ico', 'betterplay/index.html']);
+for (const file of ['index.html', 'betterplay/index.html', 'betterplay/content.js', ...fs.readdirSync(path.join(root, 'js')).map(name => 'js/' + name)]) {
   const text = fs.readFileSync(path.join(root, file), 'utf8');
-  for (const match of text.matchAll(/["'](?:\/gamedev-portfolio\/)?((?:img|d|css|js)\/[^"'?#]+)(?:[?#][^"']*)?["']/g)) {
+  for (const match of text.matchAll(/["'](?:\/gamedev-portfolio\/)?((?:img|d|css|js|betterplay)\/[^"'?#]+)(?:[?#][^"']*)?["']/g)) {
     const asset = decodeURIComponent(match[1]).replace(/\\+$/, "");
     if (/\.(js|css|png|jpe?g|gif|svg|ico|pdf|webp)$/i.test(asset)) references.add(asset);
   }

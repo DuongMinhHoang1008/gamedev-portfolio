@@ -94,3 +94,52 @@ context.window.installPortfolioLanguage(Vue);
 new Vue().$setLanguage('en');
 assert.equal(context.document.documentElement.lang, 'en');
 console.log('PASS: all four pages, all project details, updated CV content, VI/EN round trips, persistence, and blocked storage.');
+
+const previousChoice = new Map([['portfolio-language', 'vi']]);
+function openPortfolio(variant, ...moduleIds) {
+  const page = vm.createContext({
+    window: { __gameDesignerPortfolio: variant },
+    document: { documentElement: {} },
+    localStorage: {
+      getItem: key => previousChoice.get(key),
+      setItem: (key, value) => previousChoice.set(key, value),
+    },
+  });
+  const scripts = ['js/translations.en.js', 'js/i18n.js'];
+  if (variant) scripts.splice(1, 0, 'betterplay/content.js');
+  for (const file of scripts) vm.runInContext(fs.readFileSync(file, 'utf8'), page);
+  page.window.installPortfolioLanguage(Vue);
+  if (!moduleIds.length) return new Vue();
+  vm.runInContext(fs.readFileSync('js/about.d5804f2d.js', 'utf8'), page);
+  return moduleIds.map(moduleId => {
+    const exports = {};
+    page.window.webpackJsonp[0][1][moduleId]({}, exports, req);
+    return new Vue(exports.default);
+  });
+}
+
+const betterPlay = openPortfolio(true);
+assert.equal(betterPlay.$locale.language, 'en', 'BetterPlay starts in English with a saved legacy VI preference');
+assert.equal(betterPlay.$translate('Games'), 'Games');
+betterPlay.$setLanguage('vi');
+assert.equal(betterPlay.$translate('Games'), 'Trò chơi');
+assert.equal(openPortfolio(true).$locale.language, 'vi', 'BetterPlay remembers VI after reload');
+const [betterPlayAbout, betterPlayResume] = openPortfolio(true, 'f820', '1ba2');
+for (const language of ['vi', 'en']) {
+  betterPlayAbout.$setLanguage(language);
+  const about = betterPlayAbout._render();
+  assert(text(about).includes(language === 'vi' ? 'Trong 48 giờ' : 'In 48 hours'));
+  assert(text(about).includes('MIRO Game Contest 2023'));
+  assert(text(about).includes('Pixel Sunflower Game Jam 2024'));
+  assert(!attrs(about).some(a => a.href || a.to), 'BetterPlay About should have no action links');
+  assert(attrs(about).some(a => a.src === 'img/hurray.gif' && a.alt === ''));
+
+  const resume = betterPlayResume._render();
+  assert(text(resume).includes(language === 'vi' ? 'Phát triển game Unity + Thiết kế game' : 'Unity Developer + Game Designer'));
+  const cvs = attrs(resume).map(a => a.href).filter(href => href?.startsWith('d/'));
+  assert.deepEqual(cvs, ['d/UNITY%20GAME%20DEVELOPER.pdf?v=20261116', 'd/DuongMinhHoang_GameDesignerIntern_CV.pdf']);
+}
+const legacy = openPortfolio(false);
+assert.equal(legacy.$locale.language, 'vi', 'BetterPlay must not overwrite the legacy VI preference');
+assert.equal(legacy.$translate('Games'), 'Games');
+console.log('PASS: BetterPlay defaults to EN, saves VI/EN independently, and scopes translated labels to its own entry.');

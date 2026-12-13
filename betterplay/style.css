@@ -1,0 +1,55 @@
+.betterplay-about .paragraph {
+  min-width: 0;
+}
+
+.betterplay-about h1 {
+  margin: 0 0 0.25em;
+}
+
+.betterplay-about h2 {
+  margin-bottom: 0.25em;
+  font-size: 1.15em;
+}
+
+.betterplay-role {
+  font-weight: 700;
+}
+
+.betterplay-about ul {
+  margin: 0;
+  padding-inline-start: 1.25em;
+}
+
+.resume .download-link {
+  margin-inline-end: 16px;
+}
+
+.project-item.shuriken-rush .project-item-image {
+  object-fit: contain;
+  transform-origin: center top;
+}
+
+.betterplay-case-intro .screenshots-grid[data-v-3ea5dd0f] {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: 640px;
+  margin-block: 16px;
+}
+
+.betterplay-case-intro .screenshots-grid:has(figure:only-child) {
+  max-width: 320px;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (max-width: 620px) {
+  .betterplay-about h1 {
+    font-size: 1.85em;
+  }
+
+  .betterplay-about .intro[data-v-506a654a] {
+    gap: 24px;
+  }
+
+  .betterplay-case-intro .screenshots-grid[data-v-3ea5dd0f] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

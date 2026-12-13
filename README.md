@@ -13,9 +13,21 @@ Run `node preview.cjs` for the local site at
 The mirrored game designer entry point is available at
 `http://127.0.0.1:8080/gamedev-portfolio/gamedesigner/`.
 
-With the existing `vue` dependency available, run:
+### BetterPlay
+
+Open [BetterPlay in local preview](http://127.0.0.1:8080/gamedev-portfolio/betterplay/).
+Its content and language preference are configured in `betterplay/content.js`.
+The static build includes `dist/betterplay/` alongside the shared assets.
+
+After publication, open the [BetterPlay public URL](https://duongminhhoang1008.github.io/gamedev-portfolio/betterplay/)
+in a private window before submitting it. Check that About starts in English,
+switch to Vietnamese, and reload the Shikaku case study directly. Open the CV,
+the linked demos, the Cookingdom Level Sheet, and the Google Play pages without signing in.
+
+With `vue@2` and `image-size@1` available, run:
 
 ```sh
+node tests/gamedesigner-entry.cjs
 node tests/project-pages.cjs
 node tests/language.cjs
 node tests/site-assets.cjs

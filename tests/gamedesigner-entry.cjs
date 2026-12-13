@@ -32,16 +32,23 @@ const ready = new Promise((resolve, reject) => {
 (async () => {
   try {
     const base = await ready;
-    const [originalResponse, gameDesignerResponse] = await Promise.all([
+    const [originalResponse, gameDesignerResponse, betterPlayResponse, betterPlayRedirect] = await Promise.all([
       fetch(base),
       fetch(base + 'gamedesigner/'),
+      fetch(base + 'betterplay/'),
+      fetch(base + 'betterplay', { redirect: 'manual' }),
     ]);
     assert.equal(originalResponse.status, 200, 'original entry point');
     assert.equal(gameDesignerResponse.status, 200, 'gamedesigner entry point');
 
-    const [original, gameDesigner] = await Promise.all([
+    assert.equal(betterPlayResponse.status, 200, 'BetterPlay entry point');
+    assert.equal(betterPlayRedirect.status, 302, 'BetterPlay trailing slash redirect');
+    assert.equal(betterPlayRedirect.headers.get('location'), '/gamedev-portfolio/betterplay/');
+
+    const [original, gameDesigner, betterPlay] = await Promise.all([
       originalResponse.text(),
       gameDesignerResponse.text(),
+      betterPlayResponse.text(),
     ]);
     assert(gameDesigner.includes('<title>Dương Minh Hoàng - Game Designer Intern</title>'));
     assert(gameDesigner.includes('<base href="/gamedev-portfolio/">'));
@@ -51,7 +58,14 @@ const ready = new Promise((resolve, reject) => {
     assert(gameDesigner.includes('window.__gameDesignerPortfolio = true'));
     assert(gameDesigner.includes('Level Design, Game Balance, Playtesting'));
     assert(!original.includes('window.__gameDesignerPortfolio = true'));
-    console.log('PASS: the game designer entry point enables its dedicated CV content.');
+    assert(betterPlay.includes('<html lang="en"'));
+    assert(betterPlay.includes('<base href="/gamedev-portfolio/">'));
+    assert(betterPlay.includes('window.__gameDesignerPortfolio = true'));
+    assert(betterPlay.includes('https://DuongMinhHoang1008.github.io/gamedev-portfolio/betterplay/'));
+    assert(betterPlay.includes('/gamedev-portfolio/betterplay/content.js'));
+    assert(!original.includes('/betterplay/content.js'));
+    assert(!gameDesigner.includes('/betterplay/content.js'));
+    console.log('PASS: the original, Game Designer, and BetterPlay entry points load their own configurations.');
   } finally {
     if (child.pid && child.exitCode === null && child.signalCode === null) {
       const stopped = once(child, 'exit');

@@ -16,58 +16,77 @@
           return t.$static(0);
         },
         renderDesignerResume = function (t, n) {
+          var profile = window.portfolioVariant && window.portfolioVariant.profile,
+            cvLinks = profile ? profile.cvLinks : [{
+              href: "d/DuongMinhHoang_GameDesignerIntern_CV.pdf",
+              label: "Tải CV (PDF)",
+            }];
           return n("div", { staticClass: "resume" }, [
             n("h1", [t.$text("Hồ sơ")]),
             n("div", { staticClass: "intro" }, [
               n("div", { staticClass: "paragraph" }, [
                 n("h2", { staticClass: "name" }, [t.$text("Dương Minh Hoàng")]),
-                n("p", { staticClass: "role" }, [t.$text("Game Designer Intern · Hà Nội, Việt Nam")]),
+                n("p", { staticClass: "role" }, [t.$text(profile ? "profile.role" : "Game Designer Intern · Hà Nội, Việt Nam")]),
                 n("p", { staticClass: "contact-details" }, [
                   n("a", { attrs: { href: "mailto:hoangls1008@gmail.com" } }, [t.$text("hoangls1008@gmail.com")]),
                   n("br"),
                   n("a", { attrs: { href: "tel:+84394270156" } }, [t.$text("0394 270 156")]),
                   t.$text(" · Hà Nội "),
                 ]),
-                n("a", {
-                  staticClass: "download-link",
-                  attrs: { href: "d/DuongMinhHoang_GameDesignerIntern_CV.pdf", target: "_blank", rel: "noopener noreferrer" },
-                }, [
-                  n("i", { staticClass: "fa fa-download fa-lg fa-fw", attrs: { "aria-hidden": "true" } }),
-                  t.$text(" Tải CV (PDF) "),
-                ]),
+                ...cvLinks.map(function (link) {
+                  return n("a", {
+                    key: link.href,
+                    staticClass: "download-link",
+                    attrs: { href: link.href, target: "_blank", rel: "noopener noreferrer" },
+                  }, [
+                    n("i", { staticClass: "fa fa-download fa-lg fa-fw", attrs: { "aria-hidden": "true" } }),
+                    t.$text(" " + link.label + " "),
+                  ]);
+                }),
               ]),
               n("div", { staticClass: "photo" }, [
                 n("img", { attrs: { src: "img/resume-photo.jpg", alt: "Dương Minh Hoàng" } }),
               ]),
             ]),
             n("div", { staticClass: "full-content" }, [
-              n("p", [t.$text("Tôi có 1,5 năm kinh nghiệm phát triển game mobile bằng Unity, tập trung vào Puzzle, Casual và Action. Tôi trực tiếp thiết kế và cân bằng level, xây dựng Difficulty Curve dựa trên các tiêu chí độ phức tạp Puzzle, kết hợp Internal Playtesting và phân tích dữ liệu người chơi. Tôi có khả năng xây dựng prototype, triển khai và kiểm thử gameplay, level bằng Unity.")]),
+              n("p", [t.$text(profile ? "profile.summary" : "Tôi có 1,5 năm kinh nghiệm phát triển game mobile bằng Unity, tập trung vào Puzzle, Casual và Action. Tôi trực tiếp thiết kế và cân bằng level, xây dựng Difficulty Curve dựa trên các tiêu chí độ phức tạp Puzzle, kết hợp Internal Playtesting và phân tích dữ liệu người chơi. Tôi có khả năng xây dựng prototype, triển khai và kiểm thử gameplay, level bằng Unity.")]),
               n("section", { attrs: { "aria-labelledby": "designer-experience-heading" } }, [
                 n("h2", { attrs: { id: "designer-experience-heading" } }, [t.$text("Kinh nghiệm làm việc")]),
                 n("h3", [t.$text("Unity Game Developer "), n("span", { staticClass: "company-name" }, [t.$text("· RiseOn Game Studio")])]),
                 n("p", { staticClass: "meta" }, [t.$text("05/2025 - 11/2026 · Trước đây là HB Academy")]),
-                n("h3", [t.$text("Cookingdom (ABI Games)")]),
-                n("ul", [
-                  n("li", [t.$text("Triển khai và cân bằng hơn 10 level trên hệ thống gameplay có sẵn. Phối hợp với Artist và Tester để điều chỉnh độ khó, hoàn thiện tương tác, kiểm thử và sửa lỗi gameplay.")]),
-                  n("li", [t.$text("Tái sử dụng logic level, góp phần giảm thời gian phát triển mỗi level từ khoảng 2 tuần xuống 1 tuần.")]),
-                ]),
-                n("h3", [t.$text("Shikaku Cats: Number Puzzle")]),
-                n("ul", [
-                  n("li", [t.$text("Triển khai level, xây dựng Difficulty Curve, theo dõi các chỉ số gameplay và điều chỉnh độ khó nhằm cải thiện trải nghiệm người chơi.")]),
-                  n("li", [t.$text("Kết hợp hệ thống đánh giá độ khó tự động với phản hồi từ nhóm chơi thử nội bộ để đánh giá và cân bằng level.")]),
-                  n("li", [t.$text("Theo dõi Retention, Retry Rate, Drop-off và phản hồi người chơi để đề xuất, triển khai cải tiến gameplay và tính năng.")]),
-                  n("li", [t.$text("Mở rộng hệ thống sinh level từ DLL có sẵn, bổ sung cấu hình độ khó để tạo hàng trăm level. Triển khai Daily Reward, Daily Quest và phối hợp đưa game lên Google Play Public Testing với gần 3.000 người chơi.")]),
-                ]),
-                n("h3", [t.$text("Shuriken Rush")]),
-                n("ul", [
-                  n("li", [t.$text("Xây dựng prototype trong 3 ngày và hoàn thiện bản Android trong 3 tuần. Triển khai gameplay chiến đấu, hệ thống vũ khí và tiến trình màn chơi.")]),
-                  n("li", [t.$text("Xây dựng công cụ tạo level nhanh bằng kéo thả cùng công cụ Cheat và Ingame Debug để hỗ trợ kiểm thử.")]),
-                  n("li", [t.$text("Cấu hình AppLovin, IAP, Firebase Remote Config và AppsFlyer. Thực hiện Android build và xử lý lỗi trong quá trình thử nghiệm sản phẩm.")]),
+                ...(profile ? renderProfileProjects(t, n, profile.work) : [
+                  n("h3", [t.$text("Cookingdom (ABI Games)")]),
+                  n("ul", [
+                    n("li", [t.$text("Triển khai và cân bằng hơn 10 level trên hệ thống gameplay có sẵn. Phối hợp với Artist và Tester để điều chỉnh độ khó, hoàn thiện tương tác, kiểm thử và sửa lỗi gameplay.")]),
+                    n("li", [t.$text("Tái sử dụng logic level, góp phần giảm thời gian phát triển mỗi level từ khoảng 2 tuần xuống 1 tuần.")]),
+                  ]),
+                  n("h3", [t.$text("Shikaku Cats: Number Puzzle")]),
+                  n("ul", [
+                    n("li", [t.$text("Triển khai level, xây dựng Difficulty Curve, theo dõi các chỉ số gameplay và điều chỉnh độ khó nhằm cải thiện trải nghiệm người chơi.")]),
+                    n("li", [t.$text("Kết hợp hệ thống đánh giá độ khó tự động với phản hồi từ nhóm chơi thử nội bộ để đánh giá và cân bằng level.")]),
+                    n("li", [t.$text("Theo dõi Retention, Retry Rate, Drop-off và phản hồi người chơi để đề xuất, triển khai cải tiến gameplay và tính năng.")]),
+                    n("li", [t.$text("Mở rộng hệ thống sinh level từ DLL có sẵn, bổ sung cấu hình độ khó để tạo hàng trăm level. Triển khai Daily Reward, Daily Quest và phối hợp đưa game lên Google Play Public Testing với gần 3.000 người chơi.")]),
+                  ]),
+                  n("h3", [t.$text("Shuriken Rush")]),
+                  n("ul", [
+                    n("li", [t.$text("Xây dựng prototype trong 3 ngày và hoàn thiện bản Android trong 3 tuần. Triển khai gameplay chiến đấu, hệ thống vũ khí và tiến trình màn chơi.")]),
+                    n("li", [t.$text("Xây dựng công cụ tạo level nhanh bằng kéo thả cùng công cụ Cheat và Ingame Debug để hỗ trợ kiểm thử.")]),
+                    n("li", [t.$text("Cấu hình AppLovin, IAP, Firebase Remote Config và AppsFlyer. Thực hiện Android build và xử lý lỗi trong quá trình thử nghiệm sản phẩm.")]),
+                  ]),
                 ]),
               ]),
+              profile ? n("section", { attrs: { "aria-labelledby": "profile-projects-heading" } }, [
+                n("h2", { attrs: { id: "profile-projects-heading" } }, [t.$text("profile.personalTitle")]),
+                ...renderProfileProjects(t, n, profile.personal),
+              ]) : t._e(),
               n("section", { attrs: { "aria-labelledby": "designer-skills-heading" } }, [
                 n("h2", { attrs: { id: "designer-skills-heading" } }, [t.$text("Kỹ năng")]),
-                n("div", { staticClass: "skills-grid" }, [
+                n("div", { staticClass: "skills-grid" }, profile ? profile.skills.map(function (skill) {
+                  return n("div", { key: skill.title, staticClass: "skill-set" }, [
+                    n("h3", [t.$text(skill.title)]),
+                    n("p", [t.$text(skill.description)]),
+                  ]);
+                }) : [
                   n("div", { staticClass: "skill-set" }, [n("h3", [t.$text("Game Design & Level Design")]), n("p", [t.$text("Puzzle/Casual Level Design, Game Balance, Difficulty Curve, Level Progression, Pacing, Gameplay Loop, GDD, Level Sheet")])]),
                   n("div", { staticClass: "skill-set" }, [n("h3", [t.$text("Phân tích & Playtesting")]), n("p", [t.$text("Internal Playtesting, Difficulty Evaluation, Retention, Retry Rate, Drop-off, phân tích phản hồi người chơi")])]),
                   n("div", { staticClass: "skill-set" }, [n("h3", [t.$text("Công cụ triển khai & kiểm thử")]), n("p", [t.$text("Unity Editor, Level Editor, Gameplay Prototyping, C#, Git, Cheat và Debug Tools")])]),
@@ -81,6 +100,11 @@
               ]),
             ]),
           ]);
+        },
+        renderProfileProjects = function (t, n, projects) {
+          return projects.flatMap(function (project) {
+            return [n("h3", [t.$text(project.title)]), n("p", [t.$text(project.description)])];
+          });
         },
         e = [
           function () {
@@ -362,7 +386,9 @@
                         ),
                     n("span", { staticClass: "title-bar" }, [
                       t.$text(t._s(i.name)),
-                      i.role ? n("span", { staticClass: "card-role" }, [t.$text(i.role)]) : t._e(),
+                      i.caseIntro || i.role
+                        ? n("span", { staticClass: "card-role" }, [t.$text(i.caseIntro ? i.highlight : i.role)])
+                        : t._e(),
                       n("span", { staticClass: "card-status" }, [t.$text(i.status)]),
                     ]),
                   ]
@@ -415,6 +441,7 @@
         renderCaseStudy = function (t, n, project) {
           return n("div", { staticClass: "project-detail-content case-study-content" }, [
             n("h2", { staticClass: "case-study-title" }, [t.$text("Case Study")]),
+            project.caseIntro ? renderCaseIntro(t, n, project) : t._e(),
             n(
               "section",
               {
@@ -466,6 +493,26 @@
               : t._e(),
           ]);
         },
+        renderCaseIntro = function (t, n, project) {
+          var intro = project.caseIntro;
+          return n("section", { staticClass: "betterplay-case-intro" }, [
+            n("h3", [t.$text(intro.title)]),
+            n("p", [t.$text(intro.description)]),
+            n("div", { staticClass: "screenshots-grid" }, intro.screenshots.map(function (shot) {
+              return n("figure", { key: shot.src }, [
+                n("a", { attrs: { href: shot.src, target: "_blank", rel: "noopener noreferrer" } }, [
+                  n("img", { attrs: { src: shot.src, alt: t.$translate(shot.caption), decoding: "async" } }),
+                ]),
+                n("figcaption", [t.$text(shot.caption)]),
+              ]);
+            })),
+            intro.showContext ? n("p", [t.$text(project.summary)]) : t._e(),
+            intro.showRelease ? n("a", {
+              staticClass: "game-link",
+              attrs: { href: project.url, target: "_blank", rel: "noopener noreferrer" },
+            }, [t.$text(project.linkLabel)]) : t._e(),
+          ]);
+        },
         renderProjectPage = function (t, n, project) {
           var defaultMiniGddSections = [
               {
@@ -502,7 +549,8 @@
               : defaultMiniGddSections,
             gallerySourceUrl = project && (
               project.gallerySourceUrl === undefined ? project.url : project.gallerySourceUrl
-            );
+            ),
+            designerBase = window.portfolioVariant ? window.portfolioVariant.base : "/gamedev-portfolio/gamedesigner/";
           return n("div", { staticClass: "game-projects" }, [
             n("router-link", { staticClass: "project-back-link", attrs: {
               to: (t.gddOnly || t.caseStudyOnly) && project ? "/game-projects/" + project.id : "/game-projects",
@@ -662,7 +710,7 @@
                             ? n("a", {
                                 staticClass: "game-link gdd-link",
                                 attrs: {
-                                  href: "/gamedev-portfolio/gamedesigner/#/game-projects/" + project.id + "/gdd",
+                                  href: designerBase + "#/game-projects/" + project.id + "/gdd",
                                 },
                               }, [t.$text("Xem GDD")])
                             : t._e(),
@@ -670,7 +718,7 @@
                             ? n("a", {
                                 staticClass: "game-link case-study-link",
                                 attrs: {
-                                  href: "/gamedev-portfolio/gamedesigner/#/game-projects/" + project.id + "/case-study",
+                                  href: designerBase + "#/game-projects/" + project.id + "/case-study",
                                 },
                               }, [t.$text("Xem Case Study")])
                             : t._e(),
@@ -1440,6 +1488,7 @@
             "status": "Bản game tham gia Hackathon MIRO Game Contest."
           }
         ], "shikaku-cats", "cookingdom"),
+        variant = window.portfolioVariant,
         o = s["a"].extend({
           name: "GameProjects",
           props: {
@@ -1449,7 +1498,16 @@
             caseStudyOnly: Boolean,
           },
           data: function () {
-            return { projects: c };
+            if (!variant) return { projects: c };
+            var featured = variant.featuredProjects.map(function (id) {
+              var project = c.find(function (item) { return item.id === id; });
+              return Object.assign({}, project, variant.projects[id]);
+            });
+            return {
+              projects: featured.concat(c.filter(function (project) {
+                return !variant.featuredProjects.includes(project.id);
+              })),
+            };
           },
           computed: {
             visibleProjects: function () {
@@ -1597,8 +1655,30 @@
       var a = function () {
           var t = this,
             n = t._self._c;
+          if (window.portfolioVariant) return renderVariantAbout(t, n);
           if (window.__gameDesignerPortfolio) return renderDesignerAbout(t, n);
           return t.$static(0);
+        },
+        renderVariantAbout = function (t, n) {
+          return n("div", { staticClass: "about betterplay-about" }, [
+            n("div", { staticClass: "intro" }, [
+              n("div", { staticClass: "paragraph" }, [
+                n("h1", [t.$text("Dương Minh Hoàng")]),
+                n("p", { staticClass: "betterplay-role" }, [t.$text("about.role")]),
+                n("p", [t.$text("about.motivation")]),
+                n("p", [t.$text("about.jam")]),
+                n("p", [t.$text("about.goal")]),
+                n("h2", [t.$text("about.resultsTitle")]),
+                n("ul", [
+                  n("li", [t.$text("about.miro")]),
+                  n("li", [t.$text("about.sunflower")]),
+                ]),
+              ]),
+              n("div", { staticClass: "photo" }, [
+                n("img", { attrs: { src: "img/hurray.gif", alt: "", width: 224, height: 224 } }),
+              ]),
+            ]),
+          ]);
         },
         renderDesignerAbout = function (t, n) {
           return n("div", { staticClass: "about" }, [

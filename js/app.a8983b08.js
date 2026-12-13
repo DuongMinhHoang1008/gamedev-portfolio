@@ -337,6 +337,8 @@
     function loadGameProjects() {
       return n.e("about").then(n.bind(null, "4d97"));
     }
+    var variant = window.portfolioVariant;
+    var designerRoutes = Boolean(variant || window.location.pathname.indexOf("/gamedesigner/") !== -1);
     var k = [
         {
           path: "/",
@@ -367,7 +369,7 @@
           props: function (route) {
             return {
               projectId: route.params.projectId,
-              gameDesignerMode: window.location.pathname.indexOf("/gamedesigner/") !== -1,
+              gameDesignerMode: designerRoutes,
             };
           },
         },
@@ -387,7 +389,7 @@
         },
         { path: "*", redirect: "/404" },
       ];
-    if (window.location.pathname.indexOf("/gamedesigner/") !== -1) {
+    if (designerRoutes) {
       k.splice(4, 0,
         {
           path: "/game-projects/:projectId/gdd",
@@ -408,7 +410,7 @@
       );
     }
     var P = new x["a"]({
-        base: window.__gameDesignerPortfolio ? "/gamedev-portfolio/gamedesigner/" : undefined,
+        base: variant ? variant.base : window.__gameDesignerPortfolio ? "/gamedev-portfolio/gamedesigner/" : undefined,
         routes: k,
         scrollBehavior: function (to, from, savedPosition) {
           if (

@@ -35,15 +35,15 @@ const server = http.createServer((req, res) => {
     return;
   }
   let relative = pathname.slice(prefix.length) || "index.html";
-  if (relative === "gamedesigner") {
-    res.writeHead(302, { Location: prefix + "gamedesigner/" }).end();
+  if (relative === "gamedesigner" || relative === "betterplay") {
+    res.writeHead(302, { Location: prefix + relative + "/" }).end();
     return;
   }
-  if (relative === "gamedesigner/") relative = "gamedesigner/index.html";
+  if (relative === "gamedesigner/" || relative === "betterplay/") relative += "index.html";
   const file = path.resolve(root, relative);
   if (
     !file.startsWith(root + path.sep) ||
-    !/^(index\.html|favicon\.ico|gamedesigner\/index\.html|(?:css|js|img|d)\/[^\\]+)$/.test(relative) ||
+    !/^(index\.html|favicon\.ico|gamedesigner\/index\.html|betterplay\/(?:index\.html|content\.js|style\.css)|(?:css|js|img|d)\/[^\\]+)$/.test(relative) ||
     relative.split("/").some((part) => part.startsWith("."))
   ) {
     res.writeHead(404).end();

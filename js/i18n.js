@@ -1,8 +1,9 @@
 /* Localization for the shipped Vue application. Vietnamese is the source language. */
 (function () {
   "use strict";
-  var storageKey = "portfolio-language";
-  var initialLanguage = "vi";
+  var variant = window.portfolioVariant;
+  var storageKey = variant ? variant.languageStorageKey : "portfolio-language";
+  var initialLanguage = variant ? variant.defaultLanguage : "vi";
   try {
     var saved = localStorage.getItem(storageKey);
     if (saved === "en" || saved === "vi") initialLanguage = saved;
@@ -12,8 +13,12 @@
     var state = Vue.observable({ language: initialLanguage });
     var messages = window.portfolioEnglish;
     function translate(value) {
-      if (typeof value !== "string" || state.language === "vi") return value;
+      if (typeof value !== "string") return value;
       var key = value.trim();
+      if (variant && Object.prototype.hasOwnProperty.call(variant.messages, key)) {
+        return value.replace(key, function () { return variant.messages[key][state.language]; });
+      }
+      if (state.language === "vi") return value;
       return Object.prototype.hasOwnProperty.call(messages, key)
         ? value.replace(key, function () { return messages[key]; })
         : value;
